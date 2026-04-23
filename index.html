@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Igreja - Porto do Mocajutuba</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            margin: 0;
+            padding-bottom: 60px;
+            color: #333;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            padding: 15px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--primary);
+            border-left: 4px solid var(--secondary);
+            padding-left: 10px;
+            font-size: 1.2rem;
+        }
+
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .pix-box {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px dashed var(--accent);
+        }
+
+        .btn-copy {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        .location {
+            font-size: 0.9rem;
+            color: #666;
+            text-align: center;
+        }
+
+        /* Menu de Navegação Inferior */
+        nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #999;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        nav a.active {
+            color: var(--secondary);
+        }
+
+        nav i {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 2px;
+        }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 style="margin:0; font-size: 1.4rem;">Minha Igreja</h1>
+    <span style="font-size: 0.8rem; opacity: 0.8;">Porto do Mocajutuba</span>
+</header>
+
+<div class="container">
+    
+    <div id="home">
+        <h2><i class="fas fa-calendar-alt"></i> Agenda Semanal</h2>
+        <div class="card">
+            <div class="schedule-item">
+                <span><strong>Sexta-feira:</strong> Célula</span>
+                <span>19h00</span>
+            </div>
+            <div class="schedule-item">
+                <span><strong>Domingo:</strong> EBQ</span>
+                <span>08h30</span>
+            </div>
+            <div class="schedule-item">
+                <span><strong>Domingo:</strong> Culto de Missões</span>
+                <span>18h30</span>
+            </div>
+        </div>
+
+        <h2><i class="fas fa-users"></i> Escala de Membros</h2>
+        <div class="card">
+            <p><strong>EBQ:</strong> Mídia: Sofia</p>
+            <p><strong>Domingo à Noite:</strong><br>
+               Projetor: Arthur | Mídia: Ryan</p>
+        </div>
+
+        <h2><i class="fas fa-heart"></i> Contribuição Mensal</h2>
+        <div class="card pix-box">
+            <p>Chave PIX:</p>
+            <strong id="pix-key">98991972396</strong><br>
+            <button class="btn-copy" onclick="copyPix()">Copiar Chave</button>
+        </div>
+
+        <div class="location">
+            <p><i class="fas fa-map-marker-alt"></i> Av. Principal, 500 - Porto do Mocajutuba</p>
+        </div>
+    </div>
+
+    <div id="bible" class="hidden">
+        <h2><i class="fas fa-book-open"></i> Bíblia Sagrada</h2>
+        <div class="card" style="height: 400px;">
+            <iframe src="https://www.bibliaonline.com.br/acf" width="100%" height="100%" frameborder="0" style="border-radius: 8px;"></iframe>
+        </div>
+    </div>
+
+</div>
+
+<nav>
+    <a href="#" onclick="showTab('home')" id="btn-home" class="active">
+        <i class="fas fa-home"></i>Início
+    </a>
+    <a href="#" onclick="showTab('bible')" id="btn-bible">
+        <i class="fas fa-bible"></i>Bíblia
+    </a>
+</nav>
+
+<script>
+    function showTab(tab) {
+        document.getElementById('home').classList.add('hidden');
+        document.getElementById('bible').classList.add('hidden');
+        document.getElementById('btn-home').classList.remove('active');
+        document.getElementById('btn-bible').classList.remove('active');
+
+        document.getElementById(tab).classList.remove('hidden');
+        document.getElementById('btn-' + tab).classList.add('active');
+    }
+
+    function copyPix() {
+        const pix = "98991972396";
+        navigator.clipboard.writeText(pix).then(() => {
+            alert("Chave PIX copiada com sucesso!");
+        });
+    }
+</script>
+
+</body>
+</html>
